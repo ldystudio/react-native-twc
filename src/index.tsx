@@ -320,9 +320,7 @@ export const createTwc = <TCompose extends AbstractCompose = typeof clsx>(
                             : compose(baseClassName, classNameProp);
 
                     // 处理 children：如果有渲染器则使用渲染器包裹
-                    const finalChildren = childrenRenderer
-                        ? childrenRenderer(children)
-                        : children;
+                    const finalChildren = childrenRenderer ? childrenRenderer(children) : children;
 
                     const Comp = Component as React.ComponentType<any>;
                     return (

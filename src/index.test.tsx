@@ -106,8 +106,7 @@ type PressableProps = {
   style?: object | ((state: PressableRenderProps) => object);
   testID?: string;
   children?:
-    | React.ReactNode
-    | ((state: PressableRenderProps) => React.ReactNode);
+    React.ReactNode | ((state: PressableRenderProps) => React.ReactNode);
   onPress?: () => void;
   disabled?: boolean;
 };
@@ -455,10 +454,7 @@ describe("twc for React Native", () => {
       })`rounded`;
 
       render(
-        <Card
-          testID="card"
-          style={{ margin: 20, backgroundColor: "blue" }}
-        >
+        <Card testID="card" style={{ margin: 20, backgroundColor: "blue" }}>
           Content
         </Card>,
       );
@@ -1181,7 +1177,9 @@ describe("twc for React Native", () => {
     test("withChildren with generic type for string-only children", () => {
       // 使用泛型指定 children 只接受 string 类型
       const FloatButton = twc(Pressable).withChildren<string>((text) => (
-        <Text className="text-white text-lg font-bold">{text.toUpperCase()}</Text>
+        <Text className="text-white text-lg font-bold">
+          {text.toUpperCase()}
+        </Text>
       ))`bg-purple-500 rounded-full p-4`;
 
       render(<FloatButton testID="fab">submit</FloatButton>);
